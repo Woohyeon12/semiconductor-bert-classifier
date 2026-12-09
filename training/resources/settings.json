@@ -1,0 +1,14 @@
+{
+  "base_model": "intfloat/multilingual-e5-small",
+  "base_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "keywords": {
+    "width": 160,
+    "bias": -0.5
+  },
+  "relations": {
+    "top": 2,
+    "dropout": 0.15,
+    "limit": 256,
+    "margin": 3.0
+  }
+}

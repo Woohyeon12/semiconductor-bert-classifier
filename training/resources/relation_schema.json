@@ -1,0 +1,297 @@
+{
+  "version": "v6.1",
+  "types": {
+    "DOMAIN": "산업·적용 분야",
+    "DEVICE": "제품·소자",
+    "PROCESS": "제조 공정",
+    "TECH": "기술·원리",
+    "EQUIP": "장비·설비",
+    "PART": "모듈·부품",
+    "MATERIAL": "소재·화학물질",
+    "STRUCT": "대상·구조·막",
+    "PARAM": "공정·시험 조건",
+    "KPI": "성능·품질 지표",
+    "METHOD": "평가·검사 방법",
+    "DEFECT": "결함·오염 현상",
+    "CAUSE": "원인·제약",
+    "ACTION": "개선 조치",
+    "EFFECT": "효과·기대 결과",
+    "STANDARD": "규격·시험 기준",
+    "ORG": "기관·기업·주체"
+  },
+  "relations": [
+    {
+      "predicate_id": "USES_TECH",
+      "meaning": "기술을 적용함",
+      "head": [
+        "PROCESS"
+      ],
+      "tail": [
+        "TECH"
+      ]
+    },
+    {
+      "predicate_id": "USES_TOOL",
+      "meaning": "장비를 사용함",
+      "head": [
+        "PROCESS",
+        "METHOD"
+      ],
+      "tail": [
+        "EQUIP"
+      ]
+    },
+    {
+      "predicate_id": "HAS_COMPONENT",
+      "meaning": "모듈이나 부품을 포함함",
+      "head": [
+        "EQUIP"
+      ],
+      "tail": [
+        "PART",
+        "EQUIP"
+      ]
+    },
+    {
+      "predicate_id": "USES_MATERIAL",
+      "meaning": "소재를 사용함",
+      "head": [
+        "PROCESS",
+        "TECH",
+        "EQUIP"
+      ],
+      "tail": [
+        "MATERIAL"
+      ]
+    },
+    {
+      "predicate_id": "TARGETS",
+      "meaning": "처리 대상을 지정함",
+      "head": [
+        "PROCESS",
+        "TECH",
+        "EQUIP"
+      ],
+      "tail": [
+        "STRUCT",
+        "DEVICE",
+        "MATERIAL"
+      ]
+    },
+    {
+      "predicate_id": "FORMS",
+      "meaning": "구조를 형성함",
+      "head": [
+        "PROCESS",
+        "TECH"
+      ],
+      "tail": [
+        "STRUCT"
+      ]
+    },
+    {
+      "predicate_id": "PART_OF",
+      "meaning": "상위 구조에 속함",
+      "head": [
+        "STRUCT",
+        "PART"
+      ],
+      "tail": [
+        "STRUCT"
+      ]
+    },
+    {
+      "predicate_id": "MADE_OF",
+      "meaning": "구성 물질을 밝힘",
+      "head": [
+        "STRUCT"
+      ],
+      "tail": [
+        "MATERIAL"
+      ]
+    },
+    {
+      "predicate_id": "ON_SUBSTRATE",
+      "meaning": "기판 위에 위치함",
+      "head": [
+        "STRUCT"
+      ],
+      "tail": [
+        "STRUCT"
+      ]
+    },
+    {
+      "predicate_id": "MEASURES",
+      "meaning": "지표를 평가함",
+      "head": [
+        "METHOD",
+        "EQUIP"
+      ],
+      "tail": [
+        "KPI"
+      ]
+    },
+    {
+      "predicate_id": "DEPENDS_ON",
+      "meaning": "선행 기술이 필요함",
+      "head": [
+        "TECH"
+      ],
+      "tail": [
+        "TECH"
+      ]
+    },
+    {
+      "predicate_id": "CAUSES",
+      "meaning": "원인으로 명시함",
+      "head": [
+        "CAUSE"
+      ],
+      "tail": [
+        "DEFECT"
+      ]
+    },
+    {
+      "predicate_id": "MITIGATES",
+      "meaning": "완화를 명시함",
+      "head": [
+        "ACTION"
+      ],
+      "tail": [
+        "DEFECT"
+      ]
+    },
+    {
+      "predicate_id": "IMPROVES",
+      "meaning": "개선 효과를 명시함",
+      "head": [
+        "ACTION",
+        "TECH"
+      ],
+      "tail": [
+        "EFFECT"
+      ]
+    },
+    {
+      "predicate_id": "SUPPLIED_BY",
+      "meaning": "공급 주체를 명시함",
+      "head": [
+        "EQUIP",
+        "MATERIAL"
+      ],
+      "tail": [
+        "ORG"
+      ]
+    },
+    {
+      "predicate_id": "CONFORMS_TO",
+      "meaning": "시험 기준을 적용함",
+      "head": [
+        "METHOD",
+        "EQUIP"
+      ],
+      "tail": [
+        "STANDARD"
+      ]
+    },
+    {
+      "predicate_id": "APPLIED_TO",
+      "meaning": "응용 대상을 명시함",
+      "head": [
+        "TECH"
+      ],
+      "tail": [
+        "DEVICE",
+        "DOMAIN"
+      ]
+    },
+    {
+      "predicate_id": "DELIVERS",
+      "meaning": "유체를 공급함",
+      "head": [
+        "EQUIP",
+        "PART"
+      ],
+      "tail": [
+        "MATERIAL"
+      ]
+    },
+    {
+      "predicate_id": "SUPPORTS",
+      "meaning": "대상을 고정하거나 받침",
+      "head": [
+        "PART"
+      ],
+      "tail": [
+        "STRUCT"
+      ]
+    },
+    {
+      "predicate_id": "HAS_KPI",
+      "meaning": "측정 대상의 성능 지표",
+      "head": [
+        "STRUCT",
+        "DEVICE",
+        "PART",
+        "MATERIAL",
+        "EQUIP",
+        "PROCESS",
+        "TECH"
+      ],
+      "tail": [
+        "KPI"
+      ]
+    },
+    {
+      "predicate_id": "HAS_PARAMETER",
+      "meaning": "원문에 명시된 대상 또는 공정에 적용된 설정 조건",
+      "head": [
+        "PROCESS",
+        "TECH",
+        "EQUIP",
+        "PART",
+        "METHOD",
+        "STRUCT",
+        "DEVICE",
+        "MATERIAL"
+      ],
+      "tail": [
+        "PARAM"
+      ]
+    },
+    {
+      "predicate_id": "PRECEDES",
+      "meaning": "작업 순서가 앞섬",
+      "head": [
+        "PROCESS"
+      ],
+      "tail": [
+        "PROCESS"
+      ]
+    },
+    {
+      "predicate_id": "DEGRADES",
+      "meaning": "지표를 악화시킴",
+      "head": [
+        "DEFECT",
+        "CAUSE"
+      ],
+      "tail": [
+        "KPI"
+      ]
+    },
+    {
+      "predicate_id": "HAS_DEFECT",
+      "meaning": "결함이 존재함",
+      "head": [
+        "STRUCT",
+        "MATERIAL",
+        "DEVICE",
+        "PART"
+      ],
+      "tail": [
+        "DEFECT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"doc_id":"paper-demo","doc_type":"paper","title":"Thin-film growth on silicon","sections":[{"kind":"methods","location":"Methods, paragraph 1","text":"Atomic layer deposition (ALD) was used to form a thin film on a silicon wafer."}]}
+{"doc_id":"rfp-demo","doc_type":"rfp","title":"반도체 절연막 공정 개발","requirements":["기판 위에 절연막을 형성하는 공정을 개발해야 한다.","박막의 두께를 10 nm 이하로 제어하는 것이 목표다."]}
+{"doc_id":"patent-demo","doc_type":"patent","title":"웨이퍼의 금속막 형성 방법","abstract":"웨이퍼 위에 금속막을 형성하였다.","claims":["웨이퍼 위에 금속막을 형성하는 단계를 포함하는 방법."]}
